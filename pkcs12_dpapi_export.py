@@ -93,10 +93,10 @@ for pub_cert in os.scandir(os.path.join(add_path,'SystemCertificates/My/Certific
                     file.seek(pos)
                     x509_raw=file.read()
                     certificates.append(x509_raw)
-                    x509_s = OpenSSL.crypto.load_certificate(OpenSSL.crypto.FILETYPE_ASN1, x509_raw )
-                    print(str(x509_s.get_issuer().OU) + " " + str(x509_s.get_issuer().CN))
-                    print("Not valid before: %s after: %s" % ( x509_s.get_notBefore().decode()[:8] ,x509_s.get_notAfter().decode()[:8]))
-                    print(x509_s.get_subject())
+                    x509_s = x509.load_der_x509_certificate( x509_raw )
+                    print(str(x509_s.issuer) + " " )#+ str(x509_s.issuer.CN))
+                    print("Not valid before: %s after: %s" % ( str(x509_s.not_valid_before_utc)[:10] , str(x509_s.not_valid_after_utc)[:10]))
+                    print(x509_s.subject)
                     print("#" * 50)
                     break
 
