@@ -18,7 +18,10 @@ i.e. ***pkcs12_dpapi_export.py -u /media/root/unit/Users/kabutor --password MySe
 I find out that you need to have at least dpapick3 version 0.3.3 (I found the hard way that with dpapick version 0.3.2 is not working) 
 
 
-*Changelog* - 2026 11 27 Fixed a error when matching private/public part of some certificates.
+*Changelog* - 
+
+2026 11 27 Fixed a error when matching private/public part of some certificates. Also I got some crypto.x509 deprecation warnings, so I updated it to cryptography.x509, if script crashes, update pyhton (alternatively go back in time of this repo and grab the old version of this python script).
+
 2024 06 06: Added -l option (just to list the public certificates attributes and quit. Removes PyOpenSSL as it deprecates PKCS12, replaced with cryptography. Also some changes into the way the script handles the dpapi decryption it does improves the speed by 10 or more
 
 
