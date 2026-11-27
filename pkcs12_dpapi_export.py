@@ -23,9 +23,14 @@ def check_associate_cert_with_private_key(cert, private_key):
     cert_pem = x509.load_der_x509_certificate(cert)
     private_k = serialization.load_pem_private_key(private_key.encode('utf-8'), password=None)
  
-    # "Modulus match public with private cert part"
-    mod_k = private_k.private_numbers().public_numbers.n
-    mod_p = cert_pem.public_key().public_numbers().n
+    try:
+        # "Modulus match public with private cert part"
+        mod_k = private_k.private_numbers().public_numbers.n
+        mod_p = cert_pem.public_key().public_numbers().n
+    except Exception as e:
+        if DEBUG:
+            print (e)
+        return False
     if mod_k != mod_p:
         return False 
     name = (cert_pem.subject.get_attributes_for_oid(NameOID.COMMON_NAME)[0].value).replace(" ","_")
